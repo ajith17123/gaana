@@ -1,0 +1,1049 @@
+@import url('https://fonts.googleapis.com/css2?family=Alike&family=Outfit:wght@300;400;600;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap');
+
+/* ==========================================================================
+   Gaana 3D Glass Folder — Design Tokens & Theme Variables
+   ========================================================================== */
+:root {
+  --gaana-red: #f20a15;
+  --gaana-orange: #ff5e3a;
+  --gaana-pink: #f06292;
+  --bg-deep: #060203;
+  --bg-crimson: #1e0306;
+  --bg-glow: rgba(242, 10, 21, 0.15);
+  
+  /* Card Themes */
+  --gold-border: linear-gradient(135deg, #ffd700 0%, #b8860b 50%, #ffd700 100%);
+  --gold-glow: rgba(255, 215, 0, 0.35);
+  --silver-border: linear-gradient(135deg, #ffffff 0%, #7f8c8d 50%, #ecf0f1 100%);
+  --silver-glow: rgba(236, 240, 241, 0.25);
+  --purple-border: linear-gradient(135deg, #e040fb 0%, #6a1b9a 50%, #ba68c8 100%);
+  --purple-glow: rgba(224, 64, 251, 0.35);
+
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text-light: #ffffff;
+  --text-muted: #ffccd0; /* Light red-white muted text */
+
+  --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+  
+  --transition-speed: 0.6s;
+}
+
+/* ==========================================================================
+   Base Layout
+   ========================================================================== */
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  /* Centered on bright Gaana red #f20a15, fading to rich deep crimson-red */
+  background: radial-gradient(circle at 50% 45%, #f20a15 0%, #b3050e 65%, #6e0004 100%);
+  color: var(--text-light);
+  font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  padding: 40px 20px;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 75px; /* Added more space below the title */
+  z-index: 10;
+}
+
+.title-gaana {
+  font-family: 'Alike', Georgia, serif;
+  font-weight: 400;
+  font-size: 4.5rem;
+  letter-spacing: 2px;
+  margin: 0;
+  color: #ffffff; /* Default aana in white */
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.1));
+}
+
+/* Style for first letter 'g' to match the background red color */
+.title-g {
+  color: #7A0509;
+}
+
+.subtitle-gaana {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Main App Grid Layout
+   ========================================================================== */
+.app-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr 340px;
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 20px;
+  z-index: 5;
+  align-items: center;
+}
+
+@media (max-width: 1100px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: stretch;
+  }
+}
+
+/* ==========================================================================
+   Control Dashboard (Left)
+   ========================================================================== */
+.control-dashboard {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.dashboard-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 10px;
+  color: var(--gaana-pink);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.control-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.dashboard-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.dashboard-btn:hover {
+  background: var(--gaana-red);
+  border-color: var(--gaana-orange);
+  box-shadow: 0 0 10px rgba(231, 44, 48, 0.4);
+}
+
+.dashboard-btn.active {
+  background: linear-gradient(135deg, var(--gaana-pink) 0%, var(--gaana-red) 100%);
+  border-color: var(--gaana-pink);
+}
+
+.switch-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.switch-input {
+  display: none;
+}
+
+.switch-slider {
+  width: 44px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 34px;
+  position: relative;
+  transition: 0.4s;
+  border: 1px solid var(--glass-border);
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.switch-slider:before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+.switch-input:checked + .switch-slider {
+  background: linear-gradient(135deg, var(--gaana-pink) 0%, var(--gaana-red) 100%);
+}
+
+.switch-input:checked + .switch-slider:before {
+  transform: translateX(20px);
+}
+
+/* ==========================================================================
+   3D Folder Scene (Center Stage)
+   ========================================================================== */
+.scene-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 480px;
+  position: relative;
+}
+
+.scene-wrapper {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+}
+
+/* Ambient glow system */
+.glow-backdrop {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 44, 48, 0.3) 0%, rgba(231, 44, 48, 0.05) 50%, rgba(0,0,0,0) 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+  transition: all 0.8s var(--ease-smooth);
+}
+
+.scene-wrapper:hover .glow-backdrop,
+.folder-container.is-open ~ .glow-backdrop {
+  background: radial-gradient(circle, rgba(240, 98, 146, 0.4) 0%, rgba(231, 44, 48, 0.15) 50%, rgba(0,0,0,0) 75%);
+  width: 440px;
+  height: 440px;
+  filter: blur(50px);
+}
+
+/* Folder Stage */
+.folder-container {
+  position: relative;
+  width: 250px;
+  height: 180px;
+  transform-style: preserve-3d;
+  transform: rotateX(15deg) rotateY(-12deg);
+  transition: transform var(--transition-speed) var(--ease-elastic);
+  z-index: 5;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Folder Geometry (Frosted Glass and Back Flap)
+   ========================================================================== */
+.folder-side {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Back flap of folder */
+.back-flap-face {
+  background: linear-gradient(135deg, #1f0709 0%, #0d0203 100%);
+  border: 3.5px solid rgba(255, 255, 255, 0.7);
+  transform: translateZ(-35px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 16px;
+  overflow: visible;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+/* Back flap tab cutout */
+.back-flap-face::before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  left: 10px;
+  width: 90px;
+  height: 18px;
+  background: #1f0709;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-left: 3.5px solid rgba(255, 255, 255, 0.7);
+  border-top: 3.5px solid rgba(255, 255, 255, 0.7);
+  transform-origin: bottom center;
+}
+
+.gaana-brand {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--gaana-red);
+  letter-spacing: -1px;
+  opacity: 0.25;
+}
+
+/* Front glass flap */
+.front-glass-face {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 3.5px solid #ffffff;
+  transform: translateZ(35px);
+  transform-origin: bottom center;
+  transition: transform var(--transition-speed) var(--ease-elastic), background var(--transition-speed) ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  overflow: visible;
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 15px 35px rgba(255, 255, 255, 0.2),
+    0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Front glass tab cutout */
+.front-glass-face::before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  right: 10px;
+  width: 90px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-left: 3.5px solid #ffffff;
+  border-top: 3.5px solid #ffffff;
+  border-right: 3.5px solid #ffffff;
+  transform-origin: bottom center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.folder-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gaana-logo-svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--gaana-red);
+  filter: drop-shadow(0 0 8px rgba(231, 44, 48, 0.6));
+}
+
+.gaana-logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+/* Glass shine overlay */
+.glass-shine {
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Opened Folder Transformations */
+.folder-container.is-open .front-glass-face {
+  transform: rotateX(-32deg) translateZ(60px);
+  background: rgba(231, 44, 48, 0.08);
+}
+
+.folder-container.is-open .glass-shine {
+  animation: sweep-reflection 1.2s ease-out 0.1s;
+}
+
+@keyframes sweep-reflection {
+  0% { left: -80%; opacity: 0; }
+  10% { opacity: 1; }
+  100% { left: 160%; opacity: 0; }
+}
+
+/* ==========================================================================
+   Music Card Stack & Fan-Out Logic
+   ========================================================================== */
+.card-stack-layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* Card Outer (Creates the rounded border gradient) */
+.music-card-outer {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  width: 110px;
+  height: 160px;
+  border-radius: 12px;
+  padding: 1.5px; /* Gradient thickness */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.65);
+  transition: 
+    transform var(--transition-speed) var(--ease-elastic), 
+    box-shadow 0.4s var(--ease-smooth),
+    z-index 0.3s ease;
+  transform-origin: bottom center;
+}
+
+/* Card Inner */
+.music-card-inner {
+  width: 100%;
+  height: 100%;
+  background: #0d0d0f;
+  border-radius: 10.5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Card Themes */
+.card-gold {
+  background-image: var(--gold-border);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+.card-gold.card-playing, .card-gold:hover {
+  box-shadow: 0 15px 35px var(--gold-glow);
+}
+
+.card-silver {
+  background-image: var(--silver-border);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+.card-silver.card-playing, .card-silver:hover {
+  box-shadow: 0 15px 35px var(--silver-glow);
+}
+
+.card-purple {
+  background-image: var(--purple-border);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+.card-purple.card-playing, .card-purple:hover {
+  box-shadow: 0 15px 35px var(--purple-glow);
+}
+
+/* Default tucked layout */
+.card-pos-left {
+  transform: translate(-50%, 0) translateZ(-15px) rotate(-5deg) scale(0.9);
+  z-index: 2;
+}
+.card-pos-middle {
+  transform: translate(-50%, 6px) translateZ(0) scale(0.92);
+  z-index: 3;
+}
+.card-pos-right {
+  transform: translate(-50%, 0) translateZ(15px) rotate(5deg) scale(0.9);
+  z-index: 4;
+}
+
+/* Opened Layout (Fanned Out) */
+.is-open .card-pos-left {
+  transform: translate(calc(-50% - 110px), -100px) translateZ(25px) rotate(-20deg) scale(1.08);
+}
+.is-open .card-pos-middle {
+  transform: translate(-50%, -150px) translateZ(60px) scale(1.22);
+  z-index: 10;
+}
+.is-open .card-pos-right {
+  transform: translate(calc(-50% + 110px), -100px) translateZ(25px) rotate(20deg) scale(1.08);
+}
+
+/* Card Hover Expansion */
+.is-open .music-card-outer:hover {
+  transform: translate(calc(-50% - 110px), -125px) translateZ(80px) rotate(-10deg) scale(1.18) !important;
+  z-index: 20;
+}
+.is-open .card-pos-middle:hover {
+  transform: translate(-50%, -180px) translateZ(100px) scale(1.35) !important;
+  z-index: 20;
+}
+.is-open .card-pos-right:hover {
+  transform: translate(calc(-50% + 110px), -125px) translateZ(80px) rotate(10deg) scale(1.18) !important;
+  z-index: 20;
+}
+
+/* ==========================================================================
+   Card Elements & Playback UI
+   ========================================================================== */
+/* Left Front Panel Album Cover */
+.product-art-wrapper {
+  width: 100%;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.product-album-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-smooth);
+}
+
+.specs-card-front:hover .product-album-art {
+  transform: scale(1.04);
+}
+
+/* Folder Fanning Cards Inside Folder */
+.card-artwork-box {
+  width: 100%;
+  height: 52%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Black Spinning Vinyl Disc in Folder Cards */
+.folder-vinyl-disc {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #08080a, #08080a 2px, #202023 3.5px, #08080a 5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.7);
+  transition: transform 0.4s ease;
+  position: relative;
+}
+
+.folder-vinyl-hole {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.vinyl-spinning {
+  animation: spin-record 4.5s linear infinite !important;
+}
+
+/* Card details (Bottom half) */
+.card-details-box {
+  flex: 1;
+  padding: 6px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-song-info {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.card-meta-title {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta-length {
+  margin: 2px 0 0;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  font-family: var(--mono);
+}
+
+/* Library Music Navigation Controls */
+.card-library-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding: 0 4px;
+}
+
+.library-btn {
+  background: none;
+  border: none;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.library-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.12);
+}
+
+.library-btn.play-pause-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 6px;
+}
+
+.library-btn.play-pause-btn:hover {
+  background-color: #ffffff;
+}
+
+.library-btn.play-pause-btn:hover .library-icon {
+  fill: #000000;
+}
+
+.library-icon {
+  width: 9px;
+  height: 9px;
+  fill: #ffffff;
+  transition: fill 0.2s ease;
+}
+
+/* ==========================================================================
+   Specifications HUD Panel (Right)
+   ========================================================================== */
+.specs-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.4s var(--ease-smooth), border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.specs-panel:hover {
+  border-color: var(--gaana-red) !important;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 15px 35px rgba(242, 10, 21, 0.4);
+}
+
+.specs-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff; /* White title */
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.specs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.specs-sec-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: 8px;
+  column-gap: 16px;
+  font-size: 0.85rem;
+}
+
+.specs-label {
+  color: var(--text-muted);
+}
+
+.specs-value {
+  text-align: right;
+  font-weight: 600;
+  color: #fff;
+  font-family: var(--mono);
+}
+
+.active-song-glow {
+  color: #ffffff; /* White glow */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+/* Simulated Audio Waveform inside specifications panel */
+.simulated-wave {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 0 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.wave-bar {
+  width: 3px;
+  height: 15px;
+  background-color: var(--gaana-orange);
+  border-radius: 1.5px;
+  transition: height 0.15s ease;
+}
+
+.specs-playing .wave-bar {
+  animation: pulse-wave-bar 1.2s ease-in-out infinite alternate;
+}
+
+.specs-playing .wave-bar:nth-child(even) {
+  animation-duration: 0.8s;
+  background-color: var(--gaana-pink);
+}
+
+.specs-playing .wave-bar:nth-child(3n) {
+  animation-duration: 1.5s;
+  background-color: #ffd700;
+}
+
+@keyframes pulse-wave-bar {
+  0% { height: 4px; }
+  100% { height: 35px; }
+}
+
+/* ==========================================================================
+   Custom 2D Glowing Music-Like Cursor
+   ========================================================================== */
+.custom-cursor-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.custom-cursor-pointer {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  will-change: transform, left, top;
+  transition: transform 0.15s ease;
+}
+
+/* 2D Neon Glowing music note SVG */
+.music-cursor-svg {
+  width: 100%;
+  height: 100%;
+  fill: #ffffff; /* White note */
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+  transition: fill 0.3s ease, filter 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover Scaling and Glowing on Cursor */
+.custom-cursor-pointer.cursor-hovered {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.custom-cursor-pointer.cursor-hovered .music-cursor-svg {
+  fill: var(--gaana-red); /* Normal Red note */
+  filter: drop-shadow(0 0 10px rgba(242, 10, 21, 0.95));
+  transform: rotate(15deg);
+}
+
+/* Helper to hide system cursor */
+.hide-system-cursor,
+.hide-system-cursor * {
+  cursor: none !important;
+}
+
+/* ==========================================================================
+   Page Hints & Help Footer
+   ========================================================================== */
+.footer-hint {
+  margin-top: 40px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.footer-hint span {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-family: var(--mono);
+}
+
+/* ==========================================================================
+   Responsive Shell adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+  .title-gaana {
+    font-size: 2.5rem;
+  }
+  .app-grid {
+    margin-top: 10px;
+  }
+  .scene-container {
+    height: 380px;
+  }
+  .folder-container {
+    width: 200px;
+    height: 150px;
+  }
+  .music-card-outer {
+    width: 86px;
+    height: 115px;
+    bottom: 15px;
+  }
+  .is-open .card-pos-left {
+    transform: translate(calc(-50% - 75px), -75px) translateZ(20px) rotate(-15deg) scale(1);
+  }
+  .is-open .card-pos-middle {
+    transform: translate(-50% -110px) translateZ(45px) scale(1.1);
+  }
+  .is-open .card-pos-right {
+    transform: translate(calc(-50% + 75px), -75px) translateZ(20px) rotate(15deg) scale(1);
+  }
+}
+
+/* ==========================================================================
+   3D Flipping Specs Cards (Left & Right)
+   ========================================================================== */
+.specs-panel {
+  perspective: 1200px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  height: 380px; /* Fixed height to support vertical flipping dimensions */
+}
+
+.specs-card-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-elastic), border-color 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+}
+
+/* Hover flip and change border to thick white border */
+.specs-panel:hover .specs-card-flipper {
+  transform: rotateY(180deg);
+  border: 3.5px solid #ffffff !important; /* Thick white border color */
+  box-shadow: 0 15px 35px rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.specs-card-front,
+.specs-card-back {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.specs-card-front {
+  z-index: 2;
+  transform: rotateY(0deg);
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+}
+
+.specs-card-back {
+  transform: rotateY(180deg);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  justify-content: flex-start;
+}
+
+/* Front Card Typography */
+.front-card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 15px 0 4px;
+}
+
+.front-card-hint {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+/* Vinyl Record Design (Left Front Face) */
+.vinyl-record-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-album-art {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  object-fit: cover;
+  z-index: 2;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.vinyl-disc {
+  position: absolute;
+  top: 20px;
+  left: 35px; /* peek offset */
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #09090b, #09090b 2px, #27272a 3px, #09090b 4px);
+  z-index: 1;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  transition: transform 0.4s ease;
+}
+
+/* Vinyl center label */
+.vinyl-disc::after {
+  content: "";
+  position: absolute;
+  inset: 38px;
+  background: #f20a15;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+}
+
+.vinyl-spinning .vinyl-disc {
+  animation: spin-record 4s linear infinite;
+}
+
+@keyframes spin-record {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Audio Engine Logo & Bouncing Visualizer (Right Front Face) */
+.audio-engine-glow-wrapper {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+}
+
+.engine-logo-svg {
+  width: 50px;
+  height: 50px;
+  fill: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+  transition: fill 0.3s ease, filter 0.3s ease;
+}
+
+.engine-logo-svg.engine-playing {
+  fill: var(--gaana-red);
+  filter: drop-shadow(0 0 15px rgba(242, 10, 21, 0.8));
+}
+
+.front-wave-visualizer {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 25px;
+}
+
+.front-wave-bar {
+  width: 3.5px;
+  height: 4px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: height 0.2s ease, background-color 0.3s ease;
+}
+
+.engine-playing .front-wave-bar {
+  animation: front-bounce-bar 0.9s ease-in-out infinite alternate;
+  background-color: var(--gaana-red);
+}
+
+.engine-playing .front-wave-bar:nth-child(1) { animation-delay: 0.1s; animation-duration: 0.7s; }
+.engine-playing .front-wave-bar:nth-child(2) { animation-delay: 0.3s; animation-duration: 1.0s; }
+.engine-playing .front-wave-bar:nth-child(3) { animation-delay: 0s;   animation-duration: 0.8s; }
+.engine-playing .front-wave-bar:nth-child(4) { animation-delay: 0.5s; animation-duration: 0.6s; }
+.engine-playing .front-wave-bar:nth-child(5) { animation-delay: 0.2s; animation-duration: 0.9s; }
+
+@keyframes front-bounce-bar {
+  0% { height: 4px; }
+  100% { height: 25px; }
+}
